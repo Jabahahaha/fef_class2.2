@@ -14,9 +14,9 @@ export function useCounter(initialValue = 0, { min = 0, max = Infinity } = {}) {
     if (count.value > min) count.value--;
   };
 
-  const reset = () => {
+  const clear = () => {
     count.value = initialValue;
   };
 
-  return { count, increment, decrement, reset, isAtMin, isAtMax };
+  return { count, increment, decrement, clear, isAtMin, isAtMax };
 }

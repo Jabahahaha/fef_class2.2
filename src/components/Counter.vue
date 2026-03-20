@@ -1,7 +1,7 @@
 <script setup>
 import { useCounter } from '../composables/useCounter';
 
-const { count, increment, decrement, reset, isAtMin, isAtMax } = useCounter(0, {
+const { count, increment, decrement, clear, isAtMin, isAtMax } = useCounter(0, {
   min: 0,
   max: 20,
 });
@@ -13,7 +13,7 @@ const { count, increment, decrement, reset, isAtMin, isAtMax } = useCounter(0, {
     <p class="count">{{ count }}</p>
     <div class="buttons">
       <button :disabled="isAtMin" @click="decrement">-</button>
-      <button @click="reset">Reset</button>
+      <button @click="clear">Clear</button>
       <button :disabled="isAtMax" @click="increment">+</button>
     </div>
   </div>
