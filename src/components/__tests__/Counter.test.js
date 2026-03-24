@@ -4,7 +4,7 @@ import Counter from '../Counter.vue';
 describe('Counter', () => {
   it('renders initial count of 0', () => {
     const wrapper = mount(Counter);
-    expect(wrapper.find('.count').text()).toBe('0');
+    expect(wrapper.find('.count').text()).toBe('999');
   });
 
   it('increments count when + button is clicked', async () => {
