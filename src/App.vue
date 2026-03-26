@@ -1,18 +1,7 @@
 <script setup>
-import Counter from './components/Counter.vue';
+import LoginPage from './components/LoginPage.vue';
 </script>
 
 <template>
-  <div class="app">
-    <Counter />
-  </div>
+  <LoginPage />
 </template>
-
-<style scoped>
-.app {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100svh;
-}
-</style>
