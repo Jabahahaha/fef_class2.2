@@ -12,6 +12,7 @@ const acceptTerms = ref(false);
     <div class="bubble bubble-1"></div>
     <div class="bubble bubble-2"></div>
     <div class="bubble bubble-3"></div>
+    <div class="bubble bubble-4"></div>
 
     <div class="card">
       <h1 class="title">Create an Account</h1>
@@ -65,12 +66,64 @@ const acceptTerms = ref(false);
 </template>
 
 <style scoped>
+/* ── Design tokens (from Figma) ── */
+.login-bg {
+  /* Colors */
+  --color-bg: #4680ff;
+  --color-bg-shape: #568aff;
+  --color-card-bg: #ffffff;
+  --color-card-border: #9b9b89;
+  --color-text: #202224;
+  --color-text-placeholder: #a6a6a6;
+  --color-link: #5a8cff;
+  --color-input-bg: #f1f4f9;
+  --color-input-border: #d0d8d6;
+  --color-checkbox-border: #a3a3a3;
+  --color-btn-bg: #4680ff;
+  --color-btn-text: #ffffff;
+
+  /* Font sizes */
+  --font-size-body: 18px;
+  --font-size-btn: 20px;
+
+  /* Font weights */
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Letter spacing */
+  --letter-spacing: -0.06px;
+  --letter-spacing-btn: -0.07px;
+
+  /* Border radii */
+  --radius-card: 24px;
+  --radius-input: 8px;
+  --radius-btn: 8px;
+  --radius-checkbox: 8px;
+
+  /* Sizes */
+  --card-width: 630px;
+  --card-padding-x: 57px;
+  --card-padding-top: 60px;
+  --card-padding-bottom: 73px;
+  --input-height: 56px;
+  --btn-width: 418px;
+  --btn-height: 56px;
+  --checkbox-size: 24px;
+
+  /* Opacity */
+  --label-opacity: 0.8;
+  --subtitle-opacity: 0.8;
+  --bottom-text-opacity: 0.65;
+  --btn-bg-opacity: 0.9;
+}
+
+/* ── Layout ── */
 .login-bg {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100svh;
-  background: linear-gradient(135deg, #7b9ef5 0%, #a8c0f7 50%, #7ba4f7 100%);
+  background: var(--color-bg);
   position: relative;
   overflow: hidden;
 }
@@ -78,92 +131,118 @@ const acceptTerms = ref(false);
 .bubble {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--color-bg-shape);
 }
 
 .bubble-1 {
-  width: 400px;
-  height: 400px;
-  top: -100px;
-  left: -100px;
+  width: 1150px;
+  height: 1050px;
+  top: 260px;
+  right: -200px;
+  transform: rotate(80deg);
 }
 
 .bubble-2 {
-  width: 500px;
-  height: 500px;
-  bottom: -150px;
-  right: -100px;
+  width: 895px;
+  height: 895px;
+  top: -390px;
+  left: -200px;
+  transform: rotate(-160deg);
+  opacity: 0.6;
 }
 
 .bubble-3 {
-  width: 300px;
-  height: 300px;
-  top: 50%;
-  left: 60%;
-  transform: translate(-50%, -50%);
+  width: 1042px;
+  height: 1042px;
+  top: -720px;
+  right: -200px;
+  transform: rotate(-100deg);
+  opacity: 0.54;
 }
 
+.bubble-4 {
+  width: 895px;
+  height: 895px;
+  bottom: -300px;
+  left: -175px;
+}
+
+/* ── Card ── */
 .card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 40px 48px;
-  width: 420px;
+  background: var(--color-card-bg);
+  border: 0.3px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  padding: var(--card-padding-top) var(--card-padding-x)
+    var(--card-padding-bottom);
+  width: var(--card-width);
   max-width: 90%;
   position: relative;
   z-index: 1;
 }
 
 .title {
-  font-size: 24px;
-  font-weight: 700;
-  color: #1a1a2e;
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
   text-align: center;
+  letter-spacing: var(--letter-spacing);
   margin-bottom: 8px;
 }
 
 .subtitle {
-  font-size: 14px;
-  color: #888;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  opacity: var(--subtitle-opacity);
   text-align: center;
-  margin-bottom: 28px;
+  letter-spacing: var(--letter-spacing);
+  margin-bottom: 37px;
 }
 
+/* ── Form fields ── */
 .field {
-  margin-bottom: 20px;
+  margin-bottom: 40px;
 }
 
 .field label {
   display: block;
-  font-size: 14px;
-  color: #333;
-  margin-bottom: 8px;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  opacity: var(--label-opacity);
+  letter-spacing: var(--letter-spacing);
+  margin-bottom: 15px;
 }
 
 .field input {
   width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 14px;
-  background: #f8f8fa;
-  color: #333;
+  height: var(--input-height);
+  padding: 0 16px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-input);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing);
+  background: var(--color-input-bg);
+  color: var(--color-text);
   outline: none;
   transition: border-color 0.2s;
 }
 
 .field input:focus {
-  border-color: #7b9ef5;
+  border-color: var(--color-btn-bg);
 }
 
 .field input::placeholder {
-  color: #aaa;
+  color: var(--color-text-placeholder);
 }
 
+/* ── Password row ── */
 .password-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 15px;
 }
 
 .password-header label {
@@ -171,8 +250,11 @@ const acceptTerms = ref(false);
 }
 
 .forgot-link {
-  font-size: 13px;
-  color: #555;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  opacity: var(--label-opacity);
+  letter-spacing: var(--letter-spacing);
   text-decoration: none;
 }
 
@@ -180,57 +262,67 @@ const acceptTerms = ref(false);
   text-decoration: underline;
 }
 
+/* ── Checkbox ── */
 .checkbox-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 67px;
 }
 
 .checkbox-row input[type='checkbox'] {
-  width: 18px;
-  height: 18px;
-  accent-color: #7b9ef5;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  border-radius: var(--radius-checkbox);
+  accent-color: var(--color-btn-bg);
   cursor: pointer;
 }
 
 .checkbox-row label {
-  font-size: 14px;
-  color: #333;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing);
   cursor: pointer;
 }
 
+/* ── Button ── */
 .btn-signup {
-  width: 100%;
-  padding: 14px;
-  background: #7b9ef5;
-  color: #fff;
+  display: block;
+  width: var(--btn-width);
+  max-width: 100%;
+  height: var(--btn-height);
+  margin: 0 auto;
+  background: var(--color-btn-bg);
+  opacity: var(--btn-bg-opacity);
+  color: var(--color-btn-text);
   border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
+  border-radius: var(--radius-btn);
+  font-size: var(--font-size-btn);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-btn);
   cursor: pointer;
-  transition: background 0.2s;
+  transition: opacity 0.2s;
 }
 
 .btn-signup:hover {
-  background: #6a8de0;
+  opacity: 1;
 }
 
+/* ── Bottom link ── */
 .login-link {
   text-align: center;
-  font-size: 14px;
-  color: #666;
-  margin-top: 20px;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  opacity: var(--bottom-text-opacity);
+  letter-spacing: var(--letter-spacing);
+  margin-top: 15px;
 }
 
 .login-link a {
-  color: #7b9ef5;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.login-link a:hover {
+  color: var(--color-link);
   text-decoration: underline;
+  font-weight: var(--font-weight-bold);
 }
 </style>
